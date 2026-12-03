@@ -24,7 +24,7 @@ export function HomePage() {
   },[])
   return (
     <>
-      <Header />
+      <Header cart={cart} />
 
       <div className="home-page">
         <div className="products-grid">
