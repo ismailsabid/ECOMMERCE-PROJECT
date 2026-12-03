@@ -1,7 +1,20 @@
 import "./HomePage.css";
 import { Header } from "../Components/Header/Header";
-import { products } from "../../assets/data/products";
+import { useState,useEffect } from "react";
+
+
 export function HomePage() {
+  const [products,setProducts]=useState([]);
+  useEffect(()=>{
+    fetch('http://localhost:3000/api/products')
+    .then((response)=>{
+      return response.json();
+    }).then((data)=>{
+      setProducts(data);
+    })
+  },[]
+
+  )
   return (
     <>
       <Header />
