@@ -2,7 +2,7 @@ import "./checkout-header.css";
 import "./checkout.css";
 import { Link } from "react-router";
 
-export function CheckoutPage() {
+export function CheckoutPage({cart,totalItem}) {
   return (
     <>
       <title>checkout</title>
@@ -18,7 +18,7 @@ export function CheckoutPage() {
           <div className="checkout-header-middle-section">
             Checkout (
             <Link className="return-to-home-link" to="/">
-              3 items
+              {totalItem} items
             </Link>
             )
           </div>

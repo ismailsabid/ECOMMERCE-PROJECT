@@ -1,11 +1,8 @@
 import "./Header.css";
 import {Link} from 'react-router'
 
-export function Header({cart}) {
-  let totalItem=0;
-  cart.forEach((cartItem)=>{
-    totalItem+=cartItem.quantity;
-  })
+export function Header({totalItem}) {
+  
   return (
     <>
       <div className="header">
