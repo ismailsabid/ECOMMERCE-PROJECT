@@ -2,8 +2,9 @@ import "./HomePage.css";
 import { Header } from "../Components/Header/Header";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { formatMoney } from "../../assets/utils/formateMoney";
 
-export function HomePage({cart,totalItem}) {
+export function HomePage({totalItem}) {
   const [products, setProducts] = useState([]);
   
 
@@ -16,7 +17,7 @@ export function HomePage({cart,totalItem}) {
 
   return (
     <>
-      <Header cart={cart} totalItem={totalItem} />
+      <Header  totalItem={totalItem} />
 
       <div className="home-page">
         <div className="products-grid">
@@ -42,7 +43,7 @@ export function HomePage({cart,totalItem}) {
                 </div>
 
                 <div className="product-price">
-                  {(product.priceCents / 100).toFixed(2)}
+                  {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
