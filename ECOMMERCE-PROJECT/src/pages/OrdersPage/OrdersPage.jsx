@@ -32,6 +32,7 @@ export function OrdersPage() {
             </div>
 
             <div className="order-details-grid">
+              //
               <div className="product-image-container">
                 <img src="images/products/athletic-cotton-socks-6-pairs.jpg" />
               </div>
@@ -58,6 +59,7 @@ export function OrdersPage() {
                   </button>
                 </Link>
               </div>
+              //
 
               <div className="product-image-container">
                 <img src="images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg" />

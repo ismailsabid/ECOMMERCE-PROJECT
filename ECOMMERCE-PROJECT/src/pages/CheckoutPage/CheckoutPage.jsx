@@ -4,7 +4,7 @@ import "./checkout-header.css";
 import "./checkout.css";
 import { Link } from "react-router";
 import axios from "axios";
-import dayjs from 'dayjs';
+import dayjs from "dayjs";
 
 export function CheckoutPage({ cart, totalItem }) {
   const [payment, setPayment] = useState({});
@@ -19,7 +19,10 @@ export function CheckoutPage({ cart, totalItem }) {
         setDeliveryOptions(response.data);
       });
   }, []);
-
+  // BUG:::without this part the page briefly appears and then desappears.
+  if (!payment.totalItems || !deliveryOptions.length) {
+    return <div>Loading...</div>;
+  }
   return (
     <>
       <title>checkout</title>
@@ -52,10 +55,17 @@ export function CheckoutPage({ cart, totalItem }) {
         <div className="checkout-grid">
           <div className="order-summary">
             {cart.map((cartItem) => {
+              const selectedDeliveryOption = deliveryOptions.find(
+                (deliveryOption) =>
+                  cartItem.deliveryOptionId == deliveryOption.id,
+              );
               return (
                 <div className="cart-item-container">
                   <div className="delivery-date">
-                    Delivery date: Tuesday, June 21
+                    Delivery date:{" "}
+                    {dayjs(
+                      selectedDeliveryOption.estimatedDeliveryTimeMs,
+                    ).format("dddd, MMM YY")}
                   </div>
 
                   <div className="cart-item-details-grid">
@@ -91,20 +101,28 @@ export function CheckoutPage({ cart, totalItem }) {
 
                       {deliveryOptions.map((deliveryOption) => {
                         return (
-                          <div className="delivery-option">
+                          <div
+                            className="delivery-option"
+                            key={deliveryOption.id}
+                          >
                             <input
                               type="radio"
-                              checked
+                              checked={
+                                cartItem.deliveryOptionId == deliveryOption.id
+                              }
                               className="delivery-option-input"
-                              name="delivery-option-1"
+                              name={`delivery-option-${deliveryOption.id}`}
                             />
                             <div>
                               <div className="delivery-option-date">
-                                {dayjs(deliveryOption.estimatedDeliveryTimeMs).format('dddd, MMM YY')}
+                                {dayjs(
+                                  deliveryOption.estimatedDeliveryTimeMs,
+                                ).format("dddd, MMM YY")}
                               </div>
                               <div className="delivery-option-price">
-                                {deliveryOption.priceCents==0 ? "Free Shipping" :`$${formatMoney(deliveryOption.priceCents)}- Shipping`
-                                }
+                                {deliveryOption.priceCents == 0
+                                  ? "Free Shipping"
+                                  : `$${formatMoney(deliveryOption.priceCents)}- Shipping`}
                               </div>
                             </div>
                           </div>
