@@ -9,10 +9,11 @@ export function HomePage({totalItem}) {
   
 
   useEffect(() => {
-    axios.get("http://localhost:3000/api/products").then((response) => {
+    const loadHomeProduct=async ()=>{
+      const response=await axios.get('/api/products');
       setProducts(response.data);
-    });
-    
+    }
+    loadHomeProduct();
   }, []);
 
   return (

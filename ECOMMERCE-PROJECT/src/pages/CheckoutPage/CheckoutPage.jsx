@@ -7,20 +7,23 @@ import { OrderSummary } from "./orderSummary";
 import { CheckoutHeader } from "./CheckoutHeader";
 
 export function CheckoutPage({ cart, totalItem }) {
-  const [payment, setPayment] = useState({});
-  const [deliveryOptions, setDeliveryOptions] = useState([]);
+  const [payment, setPayment] = useState(null);
+  const [deliveryOptions, setDeliveryOptions] = useState(null);
   useEffect(() => {
-    axios.get("/api/payment-summary").then((response) => {
+    const loadPaymentSummary=async()=>{
+      let response=await axios.get('/api/payment-summary');
       setPayment(response.data);
-    });
-    axios
-      .get("/api/delivery-options?expand=estimatedDeliveryTime")
-      .then((response) => {
-        setDeliveryOptions(response.data);
-      });
+    }
+    const loadDeliveryOptions=async()=>{
+      let response=await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+      setDeliveryOptions(response.data);
+    }
+    loadPaymentSummary();
+    loadDeliveryOptions();
+    
   }, []);
   // BUG:::without this part the page briefly appears and then desappears.
-  if (!payment.totalItems || !deliveryOptions.length) {
+  if (payment === null || deliveryOptions === null) {
     return <div>Loading...</div>;
   }
   return (

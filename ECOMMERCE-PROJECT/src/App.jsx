@@ -11,9 +11,11 @@ import axios from 'axios'
 function App() {
   const [cart, setCart] = useState([]);
   useEffect(()=>{
-    axios.get("http://localhost:3000/api/cart-items?expand=product").then((response) => {
+    const loadCart=async()=>{
+      let response=await axios.get('/api/cart-items?expand=product');
       setCart(response.data);
-    });
+    }
+    loadCart();
   },[]);
 
   let totalItem=0;
