@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 
 import { DeliveryOption } from "./deliveryOption";
 import { CartItemDetails } from "./CartItemDetails";
-export function OrderSummary({ cart, deliveryOptions }) {
+export function OrderSummary({ cart, deliveryOptions,loadCart ,loadPaymentSummary}) {
   return (
     <div className="order-summary">
       {cart.map((cartItem) => {
@@ -21,7 +21,7 @@ export function OrderSummary({ cart, deliveryOptions }) {
             <div className="cart-item-details-grid">
               <img className="product-image" src={cartItem.product.image} />
 
-              <CartItemDetails cartItem={cartItem}/>
+              <CartItemDetails cartItem={cartItem} loadCart={loadCart} loadPaymentSummary={loadPaymentSummary}/>
 
               <div className="delivery-options">
                 <div className="delivery-options-title">

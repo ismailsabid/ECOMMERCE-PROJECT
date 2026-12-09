@@ -6,18 +6,20 @@ import { PaymentSummary } from "./paymentSummary";
 import { OrderSummary } from "./orderSummary";
 import { CheckoutHeader } from "./CheckoutHeader";
 
-export function CheckoutPage({ cart, totalItem }) {
+export function CheckoutPage({ cart, totalItem ,loadCart}) {
   const [payment, setPayment] = useState(null);
   const [deliveryOptions, setDeliveryOptions] = useState(null);
-  useEffect(() => {
-    const loadPaymentSummary=async()=>{
+  const loadPaymentSummary=async()=>{
       let response=await axios.get('/api/payment-summary');
       setPayment(response.data);
     }
-    const loadDeliveryOptions=async()=>{
+  const loadDeliveryOptions=async()=>{
       let response=await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
       setDeliveryOptions(response.data);
     }
+  useEffect(() => {
+    
+    
     loadPaymentSummary();
     loadDeliveryOptions();
     
@@ -35,8 +37,8 @@ export function CheckoutPage({ cart, totalItem }) {
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} />
-          <PaymentSummary payment={payment}/>
+          <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart} loadPaymentSummary={loadPaymentSummary}/>
+          <PaymentSummary payment={payment} />
         </div>
       </div>
     </>

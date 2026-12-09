@@ -1,5 +1,23 @@
+import axios from "axios";
+import { useState } from "react";
 import { formatMoney } from "../../assets/utils/formateMoney";
-export function ProductContainer({ products }) {
+export function ProductContainer({ products ,loadCart}) {
+  const[quantity,setQuantity]=useState(1);
+  const[isAdded,setIsAdded]=useState(false);
+  const selectQuantity=(e)=>{
+    setQuantity(Number(e.target.value));
+  }
+  const addToCart=async(product)=>{
+    await axios.post('/api/cart-items',{
+      productId:product.id,
+      quantity:quantity
+    })
+    await loadCart();
+    setIsAdded(true);
+    setTimeout(()=>{
+      setIsAdded(false);
+    },5000);
+  }
   return (
     <>
       {products.map((product) => (
@@ -25,7 +43,7 @@ export function ProductContainer({ products }) {
           <div className="product-price">{formatMoney(product.priceCents)}</div>
 
           <div className="product-quantity-container">
-            <select>
+            <select onChange={selectQuantity}>
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -41,12 +59,14 @@ export function ProductContainer({ products }) {
 
           <div className="product-spacer"></div>
 
-          <div className="added-to-cart">
-            <img src="images/icons/checkmark.png" />
+          {isAdded && (
+            <div className="added-to-cart">
+              <img src="images/icons/checkmark.png" />
             Added
-          </div>
+            </div>
+          )}
 
-          <button className="add-to-cart-button button-primary">
+          <button className="add-to-cart-button button-primary" onClick={()=>addToCart(product)}>
             Add to Cart
           </button>
         </div>
