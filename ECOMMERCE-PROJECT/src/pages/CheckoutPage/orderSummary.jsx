@@ -28,7 +28,7 @@ export function OrderSummary({ cart, deliveryOptions,loadCart ,loadPaymentSummar
                   Choose a delivery option:
                 </div>
 
-                <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions}  loadCart={loadCart} loadPaymentSummary={loadPaymentSummary}/>
+                <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions}  loadCart={loadCart} />
               </div>
             </div>
           </div>

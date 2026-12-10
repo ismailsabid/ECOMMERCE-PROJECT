@@ -23,7 +23,7 @@ export function CheckoutPage({ cart, totalItem ,loadCart}) {
     loadPaymentSummary();
     loadDeliveryOptions();
     
-  }, []);
+  }, [cart]);
   // BUG:::without this part the page briefly appears and then desappears.
   if (payment === null || deliveryOptions === null) {
     return <div>Loading...</div>;

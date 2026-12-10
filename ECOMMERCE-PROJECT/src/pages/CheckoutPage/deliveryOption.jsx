@@ -1,13 +1,13 @@
 import dayjs from "dayjs";
 import axios from "axios";
 import { formatMoney } from "../../assets/utils/formateMoney";
-export function DeliveryOption({ deliveryOptions, cartItem,loadCart,loadPaymentSummary}) {
+export function DeliveryOption({ deliveryOptions, cartItem,loadCart}) {
   const updateDeliveryOption = async (optionid) => {
           await axios.put(`/api/cart-items/${cartItem.productId}`, {
             deliveryOptionId: optionid
           });
           await loadCart();
-          await loadPaymentSummary();
+          
         };
   return (
     <>
