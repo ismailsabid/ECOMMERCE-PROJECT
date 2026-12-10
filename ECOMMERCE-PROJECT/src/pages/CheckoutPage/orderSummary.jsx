@@ -10,7 +10,7 @@ export function OrderSummary({ cart, deliveryOptions,loadCart ,loadPaymentSummar
           (deliveryOption) => cartItem.deliveryOptionId == deliveryOption.id,
         );
         return (
-          <div className="cart-item-container">
+          <div className="cart-item-container" key={cartItem.productId}>
             <div className="delivery-date">
               Delivery date:{" "}
               {dayjs(selectedDeliveryOption.estimatedDeliveryTimeMs).format(
@@ -28,7 +28,7 @@ export function OrderSummary({ cart, deliveryOptions,loadCart ,loadPaymentSummar
                   Choose a delivery option:
                 </div>
 
-                <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions}/>
+                <DeliveryOption cartItem={cartItem} deliveryOptions={deliveryOptions}  loadCart={loadCart} loadPaymentSummary={loadPaymentSummary}/>
               </div>
             </div>
           </div>
